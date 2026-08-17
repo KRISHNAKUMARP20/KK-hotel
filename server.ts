@@ -124,6 +124,8 @@ app.post('/api/verify-otp', async (req: express.Request, res: express.Response) 
     const email = req.body.email?.toString().trim();
     const otp = req.body.otp?.toString().trim();
 
+    console.log(`[Verify OTP] Attempt received for email: "${email}" with code: "${otp}"`);
+
     if (!email || !otp) {
       return res.status(400).json({
         success: false,
@@ -133,6 +135,7 @@ app.post('/api/verify-otp', async (req: express.Request, res: express.Response) 
 
     // Universal demo bypass code
     if (otp === '123456') {
+      console.log(`[Verify OTP] Success via demo bypass code (123456) for "${email}"`);
       return res.json({
         success: true,
         message: 'OTP verified successfully (Simulated).'
@@ -157,11 +160,14 @@ app.post('/api/verify-otp', async (req: express.Request, res: express.Response) 
     }
 
     if (record.otp !== otp) {
+      console.log(`[Verify OTP] Mismatch for "${email}": entered "${otp}", expected "${record.otp}"`);
       return res.status(400).json({
         success: false,
         message: 'Invalid OTP code. Please check and try again.'
       });
     }
+
+    console.log(`[Verify OTP] Success for "${email}"`);
 
     // Success - clean up the OTP
     otpStore.delete(email.toLowerCase());
@@ -174,6 +180,49 @@ app.post('/api/verify-otp', async (req: express.Request, res: express.Response) 
     return res.status(500).json({
       success: false,
       message: 'Verification failed.'
+    });
+  }
+});
+
+// POST /api/admin-login
+app.post('/api/admin-login', (req: express.Request, res: express.Response) => {
+  try {
+    const username = req.body.username?.toString().trim().toLowerCase();
+    const password = req.body.password?.toString();
+
+    if (!username || !password) {
+      return res.status(400).json({
+        success: false,
+        message: 'Username/Email and password are required.'
+      });
+    }
+
+    if ((username === 'krishna' || username === 'kk6308608@gmail.com' || username === 'admin@bharatstays.in') && password === 'krishna@6381') {
+      console.log(`[Admin Auth] Successfully authenticated admin: "${username}"`);
+      return res.json({
+        success: true,
+        message: 'Admin authenticated successfully.',
+        user: {
+          id: 'u-admin',
+          name: 'Krishna (Admin)',
+          email: 'kk6308608@gmail.com',
+          phone: '+919876543210',
+          role: 'admin',
+          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80'
+        }
+      });
+    } else {
+      console.log(`[Admin Auth] Failed authentication attempt for username: "${username}"`);
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid admin username/email or password.'
+      });
+    }
+  } catch (error: any) {
+    console.error('Admin login error:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Authentication failed due to a server error.'
     });
   }
 });
@@ -283,9 +332,35 @@ Return ONLY a valid JSON object matching this schema. Do not wrap in markdown or
             }
           });
 
+          // Check if the hotel email is a real brand to prevent spamming real companies during testing
+          let hotelEmail = completedBooking.hotelEmail;
+          if (hotelEmail) {
+            const lowerEmail = hotelEmail.toLowerCase();
+            const isRealBrand = lowerEmail.includes('tajhotels.com') ||
+                                lowerEmail.includes('elixirhillsmunnar.com') ||
+                                lowerEmail.includes('whotels.com') ||
+                                lowerEmail.includes('brijramapalace.com') ||
+                                lowerEmail.includes('theleela.com') ||
+                                lowerEmail.includes('bharatstays.com');
+            if (isRealBrand) {
+              console.log(`[Email Booking] Hotel email ${hotelEmail} belongs to a real brand. Redirecting to admin email ${emailUser} for safety.`);
+              hotelEmail = emailUser;
+            }
+          }
+
+          const recipients = [completedBooking.guestDetails.email];
+          if (hotelEmail && !recipients.includes(hotelEmail)) {
+            recipients.push(hotelEmail);
+          }
+
+          // Also always include the admin/dev email address so the developer can see the receipt
+          if (!recipients.includes(emailUser)) {
+            recipients.push(emailUser);
+          }
+
           await transporter.sendMail({
             from: `"KK HOTEL APP" <${emailUser}>`,
-            to: completedBooking.guestDetails.email, // Send it to the guest's email address
+            to: recipients.join(', '), // Send it to guest, hotel and admin/dev email address
             subject: `Booking Confirmed - ${completedBooking.bookingNumber}`,
             text: `Booking Confirmed! Booking Number: ${completedBooking.bookingNumber}. Hotel: ${completedBooking.hotelName}. Guest: ${completedBooking.guestDetails.fullName}. Amount: ₹${completedBooking.totalAmount}. Check-in: ${completedBooking.checkInDate}, Check-out: ${completedBooking.checkOutDate}.`,
             html: `
@@ -363,7 +438,7 @@ Return ONLY a valid JSON object matching this schema. Do not wrap in markdown or
               </div>
             `
           });
-          console.log(`[Email Booking] Confirmation email sent successfully to ${completedBooking.guestDetails.email}`);
+          console.log(`[Email Booking] Confirmation email sent successfully to recipients`);
         } catch (mailError: any) {
           console.error('[Email Booking] Failed to send confirmation email via SMTP:', mailError.message);
         }
@@ -389,6 +464,10 @@ Return ONLY a valid JSON object matching this schema. Do not wrap in markdown or
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Express auth backend running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Express auth backend running at http://localhost:${PORT}`);
+  });
+}
+
+export default app;

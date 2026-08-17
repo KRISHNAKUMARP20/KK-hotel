@@ -41,7 +41,7 @@ export const BookingConfirmationView: React.FC = () => {
 
   const handleCopyVoucher = () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(`BharatStays Voucher: ${currentBooking.bookingId} - ${currentBooking.hotelName}`);
+      navigator.clipboard.writeText(`KK HOTEL APP Voucher: ${currentBooking.bookingId} - ${currentBooking.hotelName}`);
       showToast('success', 'Copied', 'Booking ID copied to clipboard');
     }
   };

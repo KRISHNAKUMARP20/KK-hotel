@@ -73,7 +73,7 @@ export const HeroSearch: React.FC = () => {
       />
       <div className="absolute inset-0 bg-linear-to-b from-slate-950/80 via-slate-900/90 to-slate-950"></div>
 
-      <div className="relative max-w-6xl mx-auto text-center space-y-4">
+      <div className="relative max-w-7xl mx-auto text-center space-y-4">
         
         {/* Badges */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-linear-to-r from-orange-500/20 via-amber-500/20 to-emerald-500/20 border border-orange-400/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
@@ -114,9 +114,9 @@ export const HeroSearch: React.FC = () => {
         <div className="pt-4">
           <form
             onSubmit={onSearchSubmit}
-            className="bg-white text-slate-800 p-4 sm:p-5 rounded-2xl sm:rounded-3xl shadow-2xl border border-orange-100 max-w-5xl mx-auto text-left"
+            className="bg-white text-slate-800 p-4 sm:p-5 rounded-2xl sm:rounded-3xl shadow-2xl border border-orange-100 max-w-7xl mx-auto text-left"
           >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
               
               {/* Destination Select */}
               <div className="md:col-span-4 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-orange-400 transition-colors">
@@ -169,13 +169,13 @@ export const HeroSearch: React.FC = () => {
                     type="date"
                     value={searchParams.checkIn}
                     onChange={(e) => setSearchParams(prev => ({ ...prev, checkIn: e.target.value }))}
-                    className="w-full bg-transparent text-xs font-bold text-slate-800 focus:outline-hidden"
+                    className="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-hidden cursor-pointer"
                   />
                   <input
                     type="date"
                     value={searchParams.checkOut}
                     onChange={(e) => setSearchParams(prev => ({ ...prev, checkOut: e.target.value }))}
-                    className="w-full bg-transparent text-xs font-bold text-slate-800 focus:outline-hidden"
+                    className="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-hidden cursor-pointer"
                   />
                 </div>
               </div>
@@ -189,7 +189,7 @@ export const HeroSearch: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsGuestDropdownOpen(!isGuestDropdownOpen)}
-                  className="w-full text-left flex items-center justify-between text-xs font-bold text-slate-900"
+                  className="w-full text-left flex items-center justify-between text-sm font-bold text-slate-900"
                 >
                   <span>{searchParams.adults + searchParams.children} Guests, {searchParams.roomsCount} Rm</span>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -287,11 +287,11 @@ export const HeroSearch: React.FC = () => {
               </div>
 
               {/* Submit Button */}
-              <div className="md:col-span-2">
+              <div className="md:col-span-2 flex">
                 <button
                   type="submit"
                   id="hero-search-submit-btn"
-                  className="w-full h-14 bg-linear-to-r from-orange-600 via-amber-600 to-emerald-600 hover:from-orange-700 hover:to-emerald-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm group cursor-pointer"
+                  className="w-full h-full min-h-[58px] bg-linear-to-r from-orange-600 via-amber-600 to-emerald-600 hover:from-orange-700 hover:to-emerald-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm group cursor-pointer"
                 >
                   <Search className="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <span>Search Stays</span>

@@ -29,7 +29,8 @@ export const Header: React.FC = () => {
     bookings,
     currency,
     setCurrency,
-    isAdmin
+    isAdmin,
+    setAuthModalTab
   } = useApp();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -38,13 +39,14 @@ export const Header: React.FC = () => {
 
   const activeBookingsCount = bookings.filter(b => b.status === 'Confirmed' || b.status === 'Checked-in').length;
 
-  const navItems: { id: ViewMode; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { id: 'home', label: 'Home', icon: <Building2 className="w-4 h-4" /> },
-    { id: 'states', label: 'States of India', icon: <Map className="w-4 h-4" /> },
-    { id: 'cities', label: 'Top Cities', icon: <MapPin className="w-4 h-4" /> },
-    { id: 'hotels', label: 'Explore Hotels', icon: <Compass className="w-4 h-4" /> },
-    { id: 'wishlist', label: 'Wishlist', icon: <Heart className="w-4 h-4" />, badge: wishlist.length },
-    { id: 'my-bookings', label: 'My Bookings', icon: <TicketCheck className="w-4 h-4" />, badge: activeBookingsCount }
+  const navItems = [
+    { id: 'home' as const, label: 'Home', icon: <Building2 className="w-4 h-4" /> },
+    { id: 'states' as const, label: 'States of India', icon: <Map className="w-4 h-4" /> },
+    { id: 'cities' as const, label: 'Top Cities', icon: <MapPin className="w-4 h-4" /> },
+    ...(currentUser ? [
+      { id: 'wishlist' as const, label: 'Wishlist', icon: <Heart className="w-4 h-4" />, badge: wishlist.length },
+      { id: 'my-bookings' as const, label: 'My Bookings', icon: <TicketCheck className="w-4 h-4" />, badge: activeBookingsCount }
+    ] : [])
   ];
 
   const handleNavClick = (view: ViewMode) => {
@@ -84,28 +86,27 @@ export const Header: React.FC = () => {
           <div 
             id="brand-logo-btn"
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-3 cursor-pointer group select-none"
+            className="flex items-center gap-2 sm:gap-3 cursor-pointer group select-none shrink-0"
           >
-            <div className="w-11 h-11 rounded-xl bg-linear-to-br from-orange-500 via-amber-500 to-emerald-600 p-0.5 shadow-md group-hover:scale-105 transition-transform duration-200 flex items-center justify-center">
-              <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center flex-col">
-                <span className="text-xs leading-none font-bold bg-linear-to-r from-orange-600 to-emerald-700 bg-clip-text text-transparent">🇮🇳</span>
-                <span className="text-[10px] font-black text-slate-800 tracking-tighter">BHARAT</span>
-              </div>
-            </div>
+            <img 
+              src="/logo.png" 
+              alt="KK HOTEL APP Logo" 
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl shadow-md group-hover:scale-105 transition-transform duration-200 object-cover shrink-0"
+            />
 
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-xl font-black tracking-tight text-slate-900 font-serif">KK HOTEL APP</span>
-                <span className="text-[10px] font-semibold bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded-md border border-orange-200">
+            <div className="min-w-0 leading-none">
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                <span className="text-base sm:text-lg lg:text-base xl:text-xl font-black tracking-tight text-slate-900 font-serif whitespace-nowrap">KK HOTEL APP</span>
+                <span className="text-[8px] sm:text-[9px] lg:text-[8px] xl:text-[10px] font-semibold bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded-md border border-orange-200 whitespace-nowrap">
                   Real Pay
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium">Verified Bookings via Google AI Studio</p>
+              <p className="text-[9px] sm:text-[10px] lg:text-[9px] xl:text-[11px] text-slate-500 font-medium whitespace-nowrap truncate mt-0.5">Verified Bookings via Google AI Studio</p>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
             {navItems.map((item) => {
               const isActive = currentView === item.id;
               return (
@@ -113,7 +114,7 @@ export const Header: React.FC = () => {
                   key={item.id}
                   id={`nav-link-${item.id}`}
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`relative flex items-center gap-1.5 lg:px-2.5 lg:py-1.5 xl:px-3.5 xl:py-2 rounded-lg lg:text-xs xl:text-sm font-medium transition-all whitespace-nowrap ${
                     isActive
                       ? 'text-orange-600 bg-orange-50/80 font-semibold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -124,7 +125,7 @@ export const Header: React.FC = () => {
                   </span>
                   <span>{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="ml-0.5 px-1.5 py-0.2 text-[11px] font-bold rounded-full bg-orange-600 text-white leading-tight">
+                    <span className="ml-0.5 px-1.5 py-0.2 text-[10px] xl:text-[11px] font-bold rounded-full bg-orange-600 text-white leading-tight">
                       {item.badge}
                     </span>
                   )}
@@ -134,57 +135,67 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Right Action Controls (Currency, Admin, User Profile) */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             
             {/* Currency Selector */}
-            <div className="relative">
-              <button
-                id="currency-selector-btn"
-                onClick={() => setIsCurrencyDropdownOpen(!isCurrencyDropdownOpen)}
-                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200"
-              >
-                <span>{currency === 'INR' ? '₹ INR' : currency}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
-              </button>
-
-              {isCurrencyDropdownOpen && (
-                <div 
-                  className="absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
-                  onMouseLeave={() => setIsCurrencyDropdownOpen(false)}
+            {currentUser && (
+              <div className="relative">
+                <button
+                  id="currency-selector-btn"
+                  onClick={() => setIsCurrencyDropdownOpen(!isCurrencyDropdownOpen)}
+                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200"
                 >
-                  {(['INR', 'USD', 'EUR', 'GBP', 'AED'] as Currency[]).map((curr) => (
-                    <button
-                      key={curr}
-                      onClick={() => {
-                        setCurrency(curr);
-                        setIsCurrencyDropdownOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-orange-50 transition-colors ${
-                        currency === curr ? 'font-bold text-orange-600 bg-orange-50/50' : 'text-slate-700'
-                      }`}
-                    >
-                      <span>{curr === 'INR' ? '₹ INR (India)' : curr}</span>
-                      {currency === curr && <span className="text-orange-600 text-xs">✓</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+                  <span>{currency === 'INR' ? '₹ INR' : currency}</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                </button>
+
+                {isCurrencyDropdownOpen && (
+                  <div 
+                    className="absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
+                    onMouseLeave={() => setIsCurrencyDropdownOpen(false)}
+                  >
+                    {(['INR', 'USD', 'EUR', 'GBP', 'AED'] as Currency[]).map((curr) => (
+                      <button
+                        key={curr}
+                        onClick={() => {
+                          setCurrency(curr);
+                          setIsCurrencyDropdownOpen(false);
+                        }}
+                        className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-orange-50 transition-colors ${
+                          currency === curr ? 'font-bold text-orange-600 bg-orange-50/50' : 'text-slate-700'
+                        }`}
+                      >
+                        <span>{curr === 'INR' ? '₹ INR (India)' : curr}</span>
+                        {currency === curr && <span className="text-orange-600 text-xs">✓</span>}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Admin Switch Quick Button */}
-            <button
-              id="header-admin-portal-btn"
-              onClick={() => handleNavClick('admin')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
-                currentView === 'admin'
-                  ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-xs'
-                  : 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
-              }`}
-              title="Switch to Admin Management Portal"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
-              <span className="hidden sm:inline font-bold">Admin</span>
-            </button>
+            {currentUser && (
+              <button
+                id="header-admin-portal-btn"
+                onClick={() => {
+                  if (isAdmin) {
+                    handleNavClick('admin');
+                  } else {
+                    setAuthModalTab('admin');
+                    setIsAuthModalOpen(true);
+                  }
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
+                  currentView === 'admin'
+                    ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-xs'
+                    : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Admin Portal</span>
+              </button>
+            )}
 
             {/* User Account / Login Button */}
             {currentUser ? (
@@ -283,7 +294,10 @@ export const Header: React.FC = () => {
             ) : (
               <button
                 id="login-btn-header"
-                onClick={() => setIsAuthModalOpen(true)}
+                onClick={() => {
+                  setAuthModalTab('login');
+                  setIsAuthModalOpen(true);
+                }}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-xs hover:shadow-md transition-all"
               >
                 <User className="w-3.5 h-3.5" />

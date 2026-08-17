@@ -14,7 +14,11 @@ import {
   Coffee, 
   Compass,
   Star,
-  Quote
+  Quote,
+  Linkedin,
+  Github,
+  Instagram,
+  Mail
 } from 'lucide-react';
 import { AVAILABLE_COUPONS } from '../../data/mockData';
 
@@ -26,10 +30,186 @@ export const HomeView: React.FC = () => {
     setCurrentView, 
     navigateToState, 
     navigateToCity, 
-    setSearchParams 
+    setSearchParams,
+    currentUser,
+    setIsAuthModalOpen,
+    setAuthModalTab
   } = useApp();
 
   const featuredHotels = hotels.filter(h => h.featured);
+
+  if (!currentUser) {
+    return (
+      <div className="space-y-16 pb-20 animate-in fade-in duration-300">
+        {/* 1. Hero Welcome Banner */}
+        <div className="relative bg-slate-900 text-white pt-20 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          {/* Background Image */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-luminosity scale-105"
+            style={{
+              backgroundImage: 'url("https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1800&q=80")'
+            }}
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-slate-950/85 via-slate-900/90 to-slate-950"></div>
+
+          <div className="relative max-w-4xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-linear-to-r from-orange-500/20 via-amber-500/20 to-emerald-500/20 border border-orange-400/30 text-amber-300 text-xs font-semibold backdrop-blur-md">
+              <span>🇮🇳</span>
+              <span>Discover Indian Hospitality • KK HOTEL APP</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-serif leading-tight">
+              Your Gateway to <br />
+              <span className="bg-linear-to-r from-orange-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">Incredible Indian Stays</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+              Experience the royal legacy of Rajasthan, tranquil tea hills of Tamil Nadu & Kerala, and pristine coastal getaways—all backed by instant WhatsApp confirmations.
+            </p>
+
+            {/* Login / Register CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <button
+                onClick={() => {
+                  setAuthModalTab('login');
+                  setIsAuthModalOpen(true);
+                }}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-lg hover:shadow-xl transition-all text-sm flex items-center justify-center gap-2 cursor-pointer"
+              >
+                🔐 Sign In to Start Booking
+              </button>
+              <button
+                onClick={() => {
+                  setAuthModalTab('register');
+                  setIsAuthModalOpen(true);
+                }}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold shadow-xs hover:shadow-md transition-all text-sm flex items-center justify-center gap-2 cursor-pointer"
+              >
+                📝 Register New Account
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Core App Features Grid */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <section className="space-y-10">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <span className="text-xs font-bold text-orange-600 uppercase tracking-widest block">App Highlights</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-serif">
+                Why Book with KK HOTEL APP?
+              </h2>
+              <p className="text-sm text-slate-500">
+                A modern hotel reservation portal designed specifically for seamless travel in India
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Feature 1 */}
+              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs hover:shadow-md transition-all space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                  <Compass className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 font-serif">Curated Stays</h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Browse stays filtered by themes: Royal Heritage Palaces, Misty Hill Stations, Coastal Beaches, or Spiritual Temples.
+                </p>
+              </div>
+
+              {/* Feature 2 */}
+              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs hover:shadow-md transition-all space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <Tag className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 font-serif">Zero Convenience Fee</h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  We charge zero convenience or hidden service fees. What you see is exactly what you pay using UPI or cards.
+                </p>
+              </div>
+
+              {/* Feature 3 */}
+              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs hover:shadow-md transition-all space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 font-serif">AI-Verified Payments</h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Google Gemini AI automatically validates your UPI payment receipt screenshots to ensure fast, verified room bookings.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 3. Member Exclusive Banner */}
+          <section className="bg-linear-to-r from-orange-600 via-amber-600 to-emerald-700 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none text-9xl">🇮🇳</div>
+            <div className="space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold">
+                <Sparkles className="w-3.5 h-3.5 text-amber-200" />
+                <span>Join the KK HOTEL APP Family</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-black font-serif">
+                Sign up today & get a ₹1,000 Welcome Coupon instantly!
+              </h3>
+              <p className="text-xs sm:text-sm text-orange-100">
+                Unlock member-only discounts of up to 15% and save your favorite hotels to a personal wishlist.
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                setAuthModalTab('register');
+                setIsAuthModalOpen(true);
+              }}
+              className="px-6 py-3 bg-white hover:bg-slate-50 text-orange-700 rounded-xl font-bold text-sm shadow-md transition-all shrink-0 cursor-pointer text-center"
+            >
+              🎁 Claim My Coupon
+            </button>
+          </section>
+
+          {/* Creator / Developer Social Links */}
+          <section className="pt-8 border-t border-slate-200 text-center space-y-4">
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Connect with the Developer</p>
+            <div className="flex items-center justify-center gap-6">
+              <a 
+                href="https://www.linkedin.com/in/pkrishnakumar-kk/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+                title="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a 
+                href="https://github.com/KRISHNAKUMARP20" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+                title="GitHub"
+              >
+                <Github className="w-5 h-5" />
+              </a>
+              <a 
+                href="https://www.instagram.com/_kxixh" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+                title="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a 
+                href="mailto:kk6308608@gmail.com" 
+                className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+                title="Email"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-16 pb-20">
@@ -385,7 +565,7 @@ export const HomeView: React.FC = () => {
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
               </div>
               <p className="text-xs text-slate-600 italic leading-relaxed">
-                "Booking through BharatStays was so smooth. Paid via Google Pay with zero extra fee, and received the WhatsApp voucher with QR code instantly."
+                "Booking through KK HOTEL APP was so smooth. Paid via Google Pay with zero extra fee, and received the WhatsApp voucher with QR code instantly."
               </p>
               <div className="pt-2 border-t border-slate-100 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-800 font-bold text-xs flex items-center justify-center">
@@ -400,6 +580,46 @@ export const HomeView: React.FC = () => {
           </div>
         </section>
 
+        {/* Creator / Developer Social Links */}
+        <section className="pt-8 border-t border-slate-200 text-center space-y-4">
+          <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Connect with the Developer</p>
+          <div className="flex items-center justify-center gap-6">
+            <a 
+              href="https://www.linkedin.com/in/pkrishnakumar-kk/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+              title="LinkedIn"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a 
+              href="https://github.com/KRISHNAKUMARP20" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+              title="GitHub"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <a 
+              href="https://www.instagram.com/_kxixh" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+              title="Instagram"
+            >
+              <Instagram className="w-5 h-5" />
+            </a>
+            <a 
+              href="mailto:kk6308608@gmail.com" 
+              className="w-10 h-10 rounded-full bg-white hover:bg-orange-50 text-slate-500 hover:text-orange-600 flex items-center justify-center border border-slate-200 shadow-xs hover:shadow-md hover:scale-105 transition-all"
+              title="Email"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+          </div>
+        </section>
       </div>
     </div>
   );

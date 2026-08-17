@@ -90,6 +90,8 @@ interface AppContextType {
   logout: () => void;
   isAuthModalOpen: boolean;
   setIsAuthModalOpen: (open: boolean) => void;
+  authModalTab: 'login' | 'register' | 'admin';
+  setAuthModalTab: React.Dispatch<React.SetStateAction<'login' | 'register' | 'admin'>>;
 
   // Currency
   currency: Currency;
@@ -155,6 +157,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState<boolean>(false);
+  const [authModalTab, setAuthModalTab] = useState<'login' | 'register' | 'admin'>('login');
 
   // Currency
   const [currency, setCurrency] = useState<Currency>('INR');
@@ -721,6 +724,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         logout: logoutUser,
         isAuthModalOpen,
         setIsAuthModalOpen,
+        authModalTab,
+        setAuthModalTab,
         currency,
         setCurrency,
         formatPrice,

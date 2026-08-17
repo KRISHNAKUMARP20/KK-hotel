@@ -81,26 +81,13 @@ export const Footer: React.FC = () => {
                   <span className="text-sm">🇮🇳</span>
                 </div>
               </div>
-              <span className="text-xl font-bold text-white font-serif">BharatStays</span>
+              <span className="text-xl font-bold text-white font-serif">KK HOTEL APP</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed pr-6">
-              BharatStays is India’s premier bespoke accommodation discovery platform. From the misty Nilgiri tea hills of Tamil Nadu and serene backwaters of Kerala, to the regal marble palaces of Rajasthan and golden beaches of Goa, we connect travelers to authentic Indian warmth and comfort.
+              KK HOTEL APP is India’s premier bespoke accommodation discovery platform. From the misty Nilgiri tea hills of Tamil Nadu and serene backwaters of Kerala, to the regal marble palaces of Rajasthan and golden beaches of Goa, we connect travelers to authentic Indian warmth and comfort.
             </p>
             
-            <div className="pt-2 flex flex-col gap-2 text-xs text-slate-300">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-orange-400 shrink-0" />
-                <span>BharatStays House, Connaught Place, New Delhi 110001</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Toll-Free Booking Desk: 1800-120-BHARAT (+91 1800 120 2427)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>support@bharatstays.in</span>
-              </div>
-            </div>
+            {/* Contact Info Removed */}
           </div>
 
           {/* Explore States */}
@@ -162,34 +149,14 @@ export const Footer: React.FC = () => {
               <li><button onClick={() => setCurrentView('my-bookings')} className="text-slate-400 hover:text-white">📋 My Bookings & Vouchers</button></li>
               <li><button onClick={() => setCurrentView('wishlist')} className="text-slate-400 hover:text-white">❤️ Saved Wishlist</button></li>
               <li><button onClick={() => setCurrentView('account')} className="text-slate-400 hover:text-white">👤 Profile & KYC</button></li>
-              <li className="pt-2">
-                <button 
-                  onClick={() => setCurrentView('admin')} 
-                  className="px-3 py-1 rounded bg-amber-950/80 text-amber-300 border border-amber-600/40 hover:bg-amber-900/60 font-semibold"
-                >
-                  👨💼 Admin Portal (Management)
-                </button>
-              </li>
             </ul>
           </div>
         </div>
 
-        {/* Payment Partners & Badges */}
-        <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Accepted Indian Payments:</span>
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-bold text-white">UPI / GPay</span>
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-bold text-white">PhonePe</span>
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-bold text-white">Paytm</span>
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-bold text-orange-400">RuPay</span>
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-bold text-blue-400">Visa / Mastercard</span>
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-bold text-emerald-400">NetBanking</span>
-            </div>
-          </div>
-
-          <p className="text-xs text-slate-500 text-center sm:text-right">
-            © 2026 BharatStays Technologies India Pvt. Ltd. All rights reserved.
+        {/* Footer Bottom Copyright */}
+        <div className="mt-12 pt-8 border-t border-slate-800/80 text-center">
+          <p className="text-xs text-slate-500">
+            © 2026 KK HOTEL APP Technologies India Pvt. Ltd. All rights reserved.
           </p>
         </div>
       </div>

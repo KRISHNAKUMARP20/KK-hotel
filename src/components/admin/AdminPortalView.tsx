@@ -62,19 +62,23 @@ export const AdminPortalView: React.FC = () => {
   const [adminPassword, setAdminPassword] = useState('');
   const [showAdminPassword, setShowAdminPassword] = useState(false);
 
-  const handleAdminLoginSubmit = (e: React.FormEvent) => {
+  const handleAdminLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (adminEmail.trim().toLowerCase() === 'kk6308608@gmail.com' && adminPassword === 'krishna@6381') {
-      const adminUser = users.find(u => u.role === 'admin') || INITIAL_USERS[1];
-      const authenticatedAdmin = { 
-        ...adminUser, 
-        email: 'kk6308608@gmail.com', 
-        name: 'Krishna (Admin)' 
-      };
-      loginUser(authenticatedAdmin);
-      showToast('success', 'Admin Authenticated', `Welcome back, ${authenticatedAdmin.name}. Logged in with full inventory controls.`);
-    } else {
-      showToast('error', 'Authentication Failed', 'Invalid admin email or password.');
+    try {
+      const response = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: adminEmail, password: adminPassword })
+      });
+      const data = await response.json();
+      if (data.success) {
+        loginUser(data.user);
+        showToast('success', 'Admin Authenticated', `Welcome back, ${data.user.name}. Logged in with full inventory controls.`);
+      } else {
+        showToast('error', 'Authentication Failed', data.message || 'Invalid admin credentials.');
+      }
+    } catch (error) {
+      showToast('error', 'Connection Error', 'Failed to connect to authentication server.');
     }
   };
 
@@ -96,6 +100,8 @@ export const AdminPortalView: React.FC = () => {
   const [newHotelImage, setNewHotelImage] = useState('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80');
   const [newHotelPureVeg, setNewHotelPureVeg] = useState(true);
   const [newHotelDarshan, setNewHotelDarshan] = useState(true);
+  const [newHotelEmail, setNewHotelEmail] = useState('');
+  const [newHotelPhone, setNewHotelPhone] = useState('');
 
   // --- Add Room Modal State ---
   const [isAddRoomOpen, setIsAddRoomOpen] = useState(false);
@@ -161,8 +167,8 @@ export const AdminPortalView: React.FC = () => {
         'Valid Government photo ID required (Aadhaar / Passport / Voter ID)',
         'Local couples allowed with valid ID verification'
       ],
-      contactNumber: '+91 44 2833 7777',
-      contactEmail: 'reservations@bharatstays.com',
+      contactNumber: newHotelPhone || '+91 44 2833 7777',
+      contactEmail: newHotelEmail || 'reservations@bharatstays.com',
       rooms: [
         {
           id: `room-${newId}-1`,
@@ -207,7 +213,9 @@ export const AdminPortalView: React.FC = () => {
     setHotels([createdHotel, ...hotels]);
     setIsAddHotelOpen(false);
     setNewHotelName('');
-    showToast('success', 'Hotel Added', `Successfully added ${createdHotel.name} to BharatStays inventory.`);
+    setNewHotelEmail('');
+    setNewHotelPhone('');
+    showToast('success', 'Hotel Added', `Successfully added ${createdHotel.name} to KK HOTEL APP inventory.`);
   };
 
   const handleDeleteHotel = (hotelId: string) => {
@@ -278,28 +286,37 @@ export const AdminPortalView: React.FC = () => {
 
   if (!currentUser || currentUser.role !== 'admin') {
     return (
-      <div className="max-w-md mx-auto px-4 py-16 space-y-6">
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <div className="flex-1 flex items-center justify-center py-20 px-4 min-h-[calc(100vh-140px)]">
+        <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in duration-300">
           <div className="bg-slate-900 p-6 text-center text-white relative">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-3">
-              <ShieldCheck className="w-7 h-7" />
+            <div className="flex items-center justify-center gap-3 mb-2 mt-1">
+              <img 
+                src="/logo.png" 
+                alt="KK HOTEL APP Logo" 
+                className="w-11 h-11 rounded-xl shadow-md object-cover"
+              />
+              <div className="text-left">
+                <h3 className="text-sm font-bold font-serif text-white leading-none">KK HOTEL APP</h3>
+                <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">Admin Portal</span>
+              </div>
             </div>
-            <h2 className="text-xl font-bold font-serif text-white">BharatStays Admin</h2>
-            <p className="text-xs text-slate-400 mt-1">Management &amp; Inventory Portal</p>
+            <p className="text-[11px] text-slate-400">Secure Access Portal</p>
           </div>
 
           <div className="p-6 space-y-4">
             <form onSubmit={handleAdminLoginSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Admin Email</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Admin Username / Email</label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <div className="absolute left-3.5 inset-y-0 flex items-center pointer-events-none">
+                    <Mail className="w-4 h-4 text-slate-400" />
+                  </div>
                   <input
-                    type="email"
-                    placeholder="kk6308608@gmail.com"
+                    type="text"
+                    placeholder="Enter Admin Username or Email"
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
-                    className="w-full pl-10 pr-3 py-2 text-sm rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-orange-500 focus:outline-hidden"
+                    className="w-full pl-10 pr-3 py-2.5 text-sm rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-orange-500 focus:outline-hidden"
                     required
                   />
                 </div>
@@ -308,19 +325,21 @@ export const AdminPortalView: React.FC = () => {
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3 text-slate-400" />
+                  <div className="absolute left-3.5 inset-y-0 flex items-center pointer-events-none">
+                    <Lock className="w-4 h-4 text-slate-400" />
+                  </div>
                   <input
                     type={showAdminPassword ? 'text' : 'password'}
                     placeholder="••••••••"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2 text-sm rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-orange-500 focus:outline-hidden"
+                    className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-orange-500 focus:outline-hidden"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowAdminPassword(!showAdminPassword)}
-                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 inset-y-0 flex items-center text-slate-400 hover:text-slate-600"
                   >
                     {showAdminPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -329,14 +348,14 @@ export const AdminPortalView: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-amber-300 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-amber-300 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
               >
                 <span>🔐 Authenticate Securely</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
           </div>
-        </div>
+      </div>
 
         <div className="text-center">
           <button
@@ -353,12 +372,11 @@ export const AdminPortalView: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
-      {/* Admin Top Header */}
       <div className="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-orange-400 uppercase tracking-widest mb-1">
             <ShieldCheck className="w-4 h-4" />
-            <span>BharatStays Administrator Portal</span>
+            <span>KK HOTEL APP Administrator Portal</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-serif">
             Room Inventory Management
@@ -367,6 +385,24 @@ export const AdminPortalView: React.FC = () => {
             Configure room types, pricing, capacity and availability rules across properties
           </p>
         </div>
+
+        {/* Logged In Admin Profile */}
+        {currentUser && (
+          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10 shrink-0">
+            <img 
+              src={currentUser.avatar} 
+              alt={currentUser.name} 
+              className="w-10 h-10 rounded-full object-cover border border-amber-400"
+            />
+            <div className="text-left">
+              <p className="text-xs font-bold text-white leading-none">{currentUser.name}</p>
+              <p className="text-[10px] text-slate-300 mt-1">{currentUser.email}</p>
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/25 text-amber-300 border border-amber-400/20 mt-1">
+                🛡️ Root Admin Role
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Firebase Cloud Firestore Sync Status Bar & Controls */}
@@ -524,6 +560,29 @@ export const AdminPortalView: React.FC = () => {
                       onChange={(e) => setNewHotelAddress(e.target.value)}
                       className="w-full p-2 text-xs rounded-xl border border-slate-300"
                     />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Contact Email</label>
+                      <input
+                        type="email"
+                        placeholder="e.g. hotel@domain.com"
+                        value={newHotelEmail}
+                        onChange={(e) => setNewHotelEmail(e.target.value)}
+                        className="w-full p-2 text-xs rounded-xl border border-slate-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Contact Phone</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. +91 98765 43210"
+                        value={newHotelPhone}
+                        onChange={(e) => setNewHotelPhone(e.target.value)}
+                        className="w-full p-2 text-xs rounded-xl border border-slate-300"
+                      />
+                    </div>
                   </div>
 
                   <div>

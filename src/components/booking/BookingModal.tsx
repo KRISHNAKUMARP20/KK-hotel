@@ -190,6 +190,7 @@ export const BookingModal: React.FC = () => {
           hotelState: selectedHotel.stateName,
           hotelImage: selectedHotel.images[0],
           hotelContact: selectedHotel.contactNumber,
+          hotelEmail: selectedHotel.contactEmail,
           roomId: selectedRoom.id,
           roomName: selectedRoom.name,
           roomType: selectedRoom.type,

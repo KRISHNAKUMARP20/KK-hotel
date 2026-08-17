@@ -1365,7 +1365,7 @@ export const AVAILABLE_COUPONS: Coupon[] = [
     flatDiscount: 1000,
     maxDiscount: 1000,
     minOrderValue: 3000,
-    description: 'Flat ₹1,000 OFF on your first booking with BharatStays',
+    description: 'Flat ₹1,000 OFF on your first booking with KK HOTEL APP',
     badge: 'New User'
   },
   {
