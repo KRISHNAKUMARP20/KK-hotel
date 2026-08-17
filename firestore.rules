@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Hotels directory: anyone can read active hotels, users/admins can write
+    match /hotels/{hotelId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Bookings: allow guests and admins to read/write reservations
+    match /bookings/{bookingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Users profile data
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

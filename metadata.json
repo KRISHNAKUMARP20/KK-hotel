@@ -1,0 +1,6 @@
+{
+  "name": "BharatStays - India Hotel Booking",
+  "description": "Comprehensive India Hotel Booking platform across Tamil Nadu, Kerala, Karnataka, Maharashtra, Rajasthan, and all Indian states with real-time room reservations, UPI/Card payments, booking vouchers, wishlist, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
